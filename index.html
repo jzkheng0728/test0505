@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>垃圾分類識別</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.21.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.4/dist/teachablemachine-image.min.js"></script>
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <h1>垃圾分類手機辨識</h1>
+      <p>使用本機前端模型，啟用相機拍照後自動判斷垃圾類別。</p>
+    </section>
+
+    <section class="camera-panel card">
+      <div class="preview-box">
+        <video id="webcam" autoplay playsinline muted></video>
+        <canvas id="captureCanvas" hidden></canvas>
+        <div id="placeholder" class="placeholder">等待相機啟動或上傳照片</div>
+      </div>
+
+      <div class="controls">
+        <button id="startCameraBtn" class="primary">啟用相機</button>
+        <button id="captureBtn" class="secondary" disabled>拍照辨識</button>
+        <label class="file-button">
+          選擇照片
+          <input id="uploadInput" type="file" accept="image/*" hidden>
+        </label>
+        <button id="resetBtn" class="secondary" disabled>重置</button>
+      </div>
+
+      <div class="status" id="status">模型載入中，請稍候…</div>
+    </section>
+
+    <section class="result-panel card">
+      <div class="result-header">
+        <h2>辨識結果</h2>
+        <span id="predictionTag">尚未辨識</span>
+      </div>
+      <div class="result-body">
+        <div class="result-item">
+          <strong>類別</strong>
+          <p id="predictedLabel">--</p>
+        </div>
+        <div class="result-item">
+          <strong>機率</strong>
+          <p id="predictedProbability">--</p>
+        </div>
+        <div class="prediction-list" id="predictionList"></div>
+      </div>
+    </section>
+
+    <section class="tip-panel card">
+      <h3>使用說明</h3>
+      <ul>
+        <li>建議使用手機瀏覽器，並允許相機存取。</li>
+        <li>拍照後系統會將影像送到本機模型進行分類。</li>
+        <li>若相機無法啟用，可改以「選擇照片」上傳本機圖片。</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
